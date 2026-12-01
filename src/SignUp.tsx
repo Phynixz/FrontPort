@@ -17,13 +17,16 @@ function SignUp() {
 
     const formData = { name, email, password };
     try {
-      const resposnse = await fetch("http://localhost:5001/api/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const resposnse = await fetch(
+        "https://backport-ih4p.onrender.com/api/auth/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
         },
-        body: JSON.stringify(formData),
-      });
+      );
       const data = await resposnse.json();
       if (!resposnse.ok) {
         throw new Error(data.message || "signup failed");
